@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="732" viewBox="0 0 1440 732" font-family="Helvetica Neue, Arial, sans-serif" fill="#20201f" text-anchor="middle">
+  <title>How a review works</title>
+  <desc>Claude, GPT and Grok each review the same change independently. Another reviewer challenges each claim. An isolated test checks it. You decide which proven issues to fix. Missing evidence makes the review incomplete.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" viewBox="0 0 8 8"><path d="M0 0L8 4 0 8Z" fill="#918f86"/></marker>
+  </defs>
+  <rect width="1440" height="732" fill="#fff"/>
+  <rect x="26" y="24" width="1388" height="684" rx="26" stroke="#cacac4" stroke-width="2" stroke-dasharray="10 8" fill="none"/>
+  <g transform="rotate(-2 195 88)">
+    <rect x="70" y="63" width="250" height="50" rx="4" fill="#f7db8f"/>
+    <text x="195" y="96" font-size="24" font-weight="bold">Example review</text>
+  </g>
+  <rect x="466" y="54" width="508" height="90" rx="15" stroke="#282826" stroke-width="2.5" fill="#fff"/>
+  <text x="720" y="90" font-size="28" font-weight="bold">You choose the change</text>
+  <text x="720" y="121" font-size="23" fill="#52524e">Every reviewer sees the same code</text>
+  <g fill="none" stroke="#918f86" stroke-width="2.7" marker-end="url(#arrow)">
+    <path d="M720 145V174H271V211"/>
+    <path d="M720 145V211"/>
+    <path d="M720 145V174H1169V211"/>
+    <path d="M271 309V346H720V382"/>
+    <path d="M1169 309V346H720V382"/>
+    <path d="M720 309V382"/>
+    <path d="M720 496V531H271V568"/>
+    <path d="M720 496V568"/>
+    <path d="M720 496V531H1169V568"/>
+  </g>
+  <g stroke="#c6c5bd" stroke-width="2" fill="#fff">
+    <rect x="77" y="214" width="388" height="95" rx="14"/>
+    <rect x="526" y="214" width="388" height="95" rx="14"/>
+    <rect x="975" y="214" width="388" height="95" rx="14"/>
+    <rect x="331" y="385" width="778" height="111" rx="14" fill="#faf7ef" stroke="#d4cbb1"/>
+    <rect x="77" y="571" width="388" height="103" rx="14"/>
+    <rect x="526" y="571" width="388" height="103" rx="14" fill="#fff4d2" stroke="#d1ac4c"/>
+    <rect x="975" y="571" width="388" height="103" rx="14"/>
+  </g>
+  <g font-size="28" font-weight="bold">
+    <text x="271" y="253">Claude</text><text x="720" y="253">GPT</text><text x="1169" y="253">Grok</text>
+    <text x="720" y="429">Another reviewer challenges each claim</text>
+    <text x="271" y="612">Disproved</text><text x="720" y="612">Confirmed</text><text x="1169" y="612">Blocked</text>
+  </g>
+  <g font-size="23" fill="#4a4945">
+    <text x="271" y="285">Independent review</text><text x="720" y="285">Independent review</text><text x="1169" y="285">Independent review</text>
+    <text x="720" y="467">An isolated test compares expected and actual results</text>
+    <text x="271" y="648">Leave it out of the report</text><text x="720" y="648">You decide what to fix</text><text x="1169" y="648">Show what’s missing</text>
+  </g>
+</svg>

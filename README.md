@@ -1,70 +1,108 @@
 # Multi-Model Convergence Review
 
-Ask two to four model families to review the same version independently. Test disputed
-behavior in isolation. See the evidence before deciding whether to fix anything.
+Ask two to four models to review the same change independently. See which problems they can reproduce, then choose what to fix. **Nothing gets fixed automatically.**
 
-## Start
+![Claude, GPT and Grok review the same code. A second reviewer challenges each claim. Tests separate confirmed problems from false alarms and blocked checks.](assets/how-it-works.png)
 
-Load this folder for one Claude Code session with `claude --plugin-dir /absolute/path/to/multi-model-convergence-review`.
-Invoke `/multi-model-convergence-review:convergence-review` with the scope and
-requirement. A Codex plugin manifest also points to the same skill. Choose
-Simple, Medium or Long on first use. Example request:
+## 1. Install
 
-> Review charge() for duplicate billing on retries. One logical request must
-> cost two units, even if retried. Use Claude, GPT and Grok. Keep it Simple.
+Pick the app where you want to start reviews. Run **one** of these blocks in your terminal. You need GitHub access to this private repo and a recent version of your chosen CLI.
 
-The [skill](skills/convergence-review/SKILL.md) coordinates the review through
-the host. Choose distinct families from Claude, GPT, Grok and Gemini.
-Specify the panel before review. For example, request Claude Opus 5.5
-Medium, Codex GPT-6.3 Astra Medium and Grok 4.7 High. All requested reviews
-must complete. Each claim needs a proposal and a challenge from different
-families. Extra reviewers may record a neutral review. See the [three-model
-fixture](tests/panel.json). Version 0.3 requires the original reviewer list in
-`--panel` and a matching `panel` array in every case. The host must preserve
-the original request before dispatch. Never derive the flag from returned
-reviews or the case. Older cases without a panel are blocked. Recreate
-them from the original request, or ask for the list if it is unavailable.
+### Claude Code
 
-There is no bundled provider client. If the host cannot dispatch all reviewers, follow
-the [handoff](skills/convergence-review/reviewers.md) or report incomplete.
-External sharing requires permission. Review labels are assertions from the
-coordinator. The verifier cannot authenticate them.
-
-## Local verification
-
-For macOS with Python 3.11, set up a dedicated environment from this trusted
-directory. Installation downloads three pinned dependencies. No installation runs
-automatically. Keep the environment outside any untrusted checkout.
-
-```sh
-python3.11 -m venv .venv
-.venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
-.venv/bin/python -IB tests/test_review.py
-.venv/bin/python -IB scripts/verify.py check tests/fee.js tests/panel.json --panel claude,gpt,grok
+```bash
+claude plugin marketplace add VGabriel45/multi-model-convergence-review
+claude plugin install multi-model-convergence-review@convergence-review
+claude plugin list
 ```
 
-The example uses simulated reviewer metadata. Its control should return 2
-three times and the retry should return 4 three times against an expectation
-of 2. See [the case format](tests/case.json) and [verification rules](skills/convergence-review/verification.md).
+### Codex
 
-The runner accepts small standalone synchronous JavaScript functions with
-finite safe-range numeric or boolean inputs and results. Tree-sitter checks
-plain scripts for named function declarations, directives and comments,
-including line-start `<!--` and `-->` comments supported by QuickJS.
-The worker preserves the source's own strictness. Inputs and outputs use
-JavaScript Object.is equality, including distinct positive and negative zero. Every call starts a separate QuickJS-NG
-context in a fresh process with an empty inherited environment, no host bindings
-and a macOS deny-all sandbox. Limits per call are 16 MiB of JS heap, 256 KiB
-of JS stack, 250 ms of JS execution and three seconds wall time. These limits
-do not bound total OS memory. The macOS sandbox interface is deprecated and
-can be unavailable in nested sandboxes. Failure blocks verification. Never
-disable isolation to force a result. Other languages, service integrations,
-production tests and hostile code are outside this runner's scope.
+```bash
+codex plugin marketplace add VGabriel45/multi-model-convergence-review
+codex plugin add multi-model-convergence-review@convergence-review
+codex plugin list
+```
 
-## Decisions
+Look for **multi-model-convergence-review** marked **enabled**. Start a new session in the project you want reviewed.
 
-The verifier has two operations, `snapshot` and `check`. It cannot patch files.
-The host skill stops after reporting. Only a new user message approving specific
-confirmed findings on the current revision permits a separate editing step.
-This conversational permission check depends on the host following the skill.
-Run all requested reviews again after a repair. No automatic git operations.
+<details>
+<summary>Private repo access failed? Install with GitHub CLI instead.</summary>
+
+Run `gh auth status`. If you’re signed out, run `gh auth login` with an account that can read the repo. In a folder where you keep your tools, run this once and keep the downloaded folder.
+
+```bash
+gh repo clone VGabriel45/multi-model-convergence-review
+cd multi-model-convergence-review
+```
+
+For Claude Code, run these commands in the same terminal.
+
+```bash
+claude plugin marketplace add ./
+claude plugin install multi-model-convergence-review@convergence-review
+claude plugin list
+```
+
+For Codex, run these instead.
+
+```bash
+codex plugin marketplace add ./
+codex plugin add multi-model-convergence-review@convergence-review
+codex plugin list
+```
+
+</details>
+
+## 2. Set up verification once
+
+The built-in verifier runs on **macOS with Python 3.11**. It tests standalone JavaScript functions with numeric or boolean inputs and results. Paste this into your new chat before your first review.
+
+```text
+Set up the verifier for the installed multi-model-convergence-review plugin.
+In the installed plugin folder, create a Python 3.11 environment named .venv,
+install the pinned packages from requirements.txt using binary wheels only,
+and run tests/test_review.py. Show me the result. Leave my project untouched.
+```
+
+Expect **38 tests** and **OK** in version 0.3.0. If the app replaces the plugin folder during an update, repeat setup.
+
+## 3. Start a review
+
+Use the example for your app. Change the first sentence to describe what you want checked and what should happen.
+
+**Claude Code**
+
+```text
+/multi-model-convergence-review:convergence-review Review my latest change to charge(). Retrying a payment must charge the customer only once. Use Claude, GPT and Grok. Keep it Simple.
+```
+
+**Codex**
+
+```text
+Use the convergence-review skill to review my latest change to charge(). Retrying a payment must charge the customer only once. Use Claude, GPT and Grok. Keep it Simple.
+```
+
+Choose **two to four** of Claude, GPT, Grok and Gemini. You need access to each one you name. The plugin coordinates reviews through your app. It doesn’t include model subscriptions. If your app can’t reach a reviewer, it may ask you to [use a separate chat](skills/convergence-review/reviewers.md). A missing reviewer makes the review **Incomplete**.
+
+Choose **Simple** for findings and proof, **Medium** to add suggested fixes, or **Long** for reproduction steps and reviewer decisions.
+
+## 4. Decide what to fix
+
+Here’s an example result from the [sample billing function](tests/fee.js).
+
+> **Changes needed · F1 — A retry doubles the charge**
+>
+> One attempt cost 2 units. Two attempts should still cost 2. The test returned 4 in all three runs.
+>
+> Which confirmed IDs may I fix?
+
+To approve just that finding, send this message.
+
+```text
+Fix F1 only. Repeat the test and have the same reviewers check the change again.
+```
+
+You can also stop after the report. If a check needs a live service, unsupported runtime or unavailable sandbox, the review stays **Incomplete** and explains what’s missing. Never send credentials or production data.
+
+[Verification rules](skills/convergence-review/verification.md) · [Reviewer instructions](skills/convergence-review/reviewers.md)

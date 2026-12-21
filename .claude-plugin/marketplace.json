@@ -1,0 +1,13 @@
+{
+  "name": "convergence-review",
+  "owner": { "name": "VGabriel45" },
+  "metadata": { "description": "Independent code reviews for Claude Code and Codex." },
+  "plugins": [
+    {
+      "name": "multi-model-convergence-review",
+      "source": "./",
+      "description": "Review changes independently, reproduce findings and wait for approval before editing.",
+      "category": "productivity"
+    }
+  ]
+}
