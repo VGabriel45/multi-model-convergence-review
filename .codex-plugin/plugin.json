@@ -1,0 +1,6 @@
+{
+  "name": "multi-model-convergence-review",
+  "version": "0.3.0",
+  "description": "Independent model review with repeatable evidence and explicit approval before fixes.",
+  "skills": "./skills/"
+}
