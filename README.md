@@ -106,3 +106,7 @@ Fix F1 only. Repeat the test and have the same reviewers check the change again.
 You can also stop after the report. If a check needs a live service, unsupported runtime or unavailable sandbox, the review stays **Incomplete** and explains what’s missing. Never send credentials or production data.
 
 [Verification rules](skills/convergence-review/verification.md) · [Reviewer instructions](skills/convergence-review/reviewers.md)
+
+## License
+
+MIT. See [LICENSE](LICENSE).

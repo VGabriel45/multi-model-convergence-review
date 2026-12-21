@@ -1,5 +1,6 @@
 {
   "name": "multi-model-convergence-review",
   "version": "0.3.0",
-  "description": "Review with Claude, GPT, Grok or Gemini, verify behavior in isolation, and pause before any fix."
+  "description": "Review with Claude, GPT, Grok or Gemini, verify behavior in isolation, and pause before any fix.",
+  "license": "MIT"
 }
