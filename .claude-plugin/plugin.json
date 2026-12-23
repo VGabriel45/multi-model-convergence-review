@@ -1,6 +1,6 @@
 {
   "name": "multi-model-convergence-review",
-  "version": "0.3.0",
-  "description": "Review with Claude, GPT, Grok or Gemini, verify behavior in isolation, and pause before any fix.",
+  "version": "0.4.0",
+  "description": "Different models review the same change, check each other and test what they find. Nothing is fixed until you choose.",
   "license": "MIT"
 }

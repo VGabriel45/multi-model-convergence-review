@@ -1,8 +1,8 @@
 # Multi-Model Convergence Review
 
-Ask two to four models to review the same change independently. See which problems they can reproduce, then choose what to fix. **Nothing gets fixed automatically.**
+Claude, GPT, Grok and Gemini miss different bugs. This plugin has two or more of them review the same change, check each other's findings and test what they can, then repeats, up to three rounds, until nothing new and important turns up. **Nothing gets fixed until you choose.**
 
-![Claude, GPT and Grok review the same code. A second reviewer challenges each claim. Tests separate confirmed problems from false alarms and blocked checks.](assets/how-it-works.png)
+![Claude, GPT and Grok review the same code. Other models check each finding and a test settles it where possible. Findings end up proven, likely or dismissed.](assets/how-it-works.png)
 
 ## 1. Install
 
@@ -54,58 +54,64 @@ codex plugin list
 
 </details>
 
-## 2. Set up verification once
+## 2. Check what you need
 
-The built-in verifier runs on **macOS with Python 3.11**. It tests standalone JavaScript functions with numeric or boolean inputs and results. Paste this into your new chat before your first review.
+- **Python 3.9 or later.** There is nothing else to install for the plugin itself.
+- **At least two of these**, signed in:
 
-```text
-Set up the verifier for the installed multi-model-convergence-review plugin.
-In the installed plugin folder, create a Python 3.11 environment named .venv,
-install the pinned packages from requirements.txt using binary wheels only,
-and run tests/test_review.py. Show me the result. Leave my project untouched.
-```
+| Model | Runs through | Who receives your code |
+|---|---|---|
+| Claude | Claude Code | Anthropic |
+| GPT | Codex, or the ChatGPT desktop app | OpenAI |
+| Grok | Cursor's `cursor-agent` (macOS) | Cursor, xAI |
+| Gemini | Cursor's `cursor-agent` (macOS) | Cursor, Google |
 
-Expect **38 tests** and **OK** in version 0.3.0. If the app replaces the plugin folder during an update, repeat setup.
+Reviews use those accounts and count toward their limits. Cursor may charge extra once your included usage runs out.
 
 ## 3. Start a review
-
-Use the example for your app. Change the first sentence to describe what you want checked and what should happen.
 
 **Claude Code**
 
 ```text
-/multi-model-convergence-review:convergence-review Review my latest change to charge(). Retrying a payment must charge the customer only once. Use Claude, GPT and Grok. Keep it Simple.
+/multi-model-convergence-review:convergence-review Review my uncommitted changes with Claude and GPT. Retrying a payment must charge the customer only once.
 ```
 
 **Codex**
 
 ```text
-Use the convergence-review skill to review my latest change to charge(). Retrying a payment must charge the customer only once. Use Claude, GPT and Grok. Keep it Simple.
+Use the convergence-review skill to review my uncommitted changes with Claude and GPT. Retrying a payment must charge the customer only once.
 ```
 
-Choose **two to four** of Claude, GPT, Grok and Gemini. You need access to each one you name. The plugin coordinates reviews through your app. It doesn’t include model subscriptions. If your app can’t reach a reviewer, it may ask you to [use a separate chat](skills/convergence-review/reviewers.md). A missing reviewer makes the review **Incomplete**.
+You can also ask for a branch ("everything since main") or one commit. Saying what the change must do helps: a test can only prove a bug against a stated rule.
 
-Choose **Simple** for findings and proof, **Medium** to add suggested fixes, or **Long** for reproduction steps and reviewer decisions.
+A round takes about 2 to 15 minutes, depending on the models and the size of the change. Grok was the slowest in our tests. In Codex, allow the script to run outside its sandbox when asked, because it starts the other reviewers.
 
-## 4. Decide what to fix
+## 4. Read the result
 
-Here’s an example result from the [sample billing function](tests/fee.js).
+| Label | What it means |
+|---|---|
+| **Proven** | A test fails because of the bug, a normal case passes, the broken rule is quoted, and a different model agrees with that rule. |
+| **Likely** | At least one model found it and nothing has disproved it. The report shows who found it and who disagrees. |
+| **Dismissed** | Code or a test shows it's wrong. It stays in the report with the reason. |
 
-> **Changes needed · F1 — A retry doubles the charge**
->
-> One attempt cost 2 units. Two attempts should still cost 2. The test returned 4 in all three runs.
->
-> Which confirmed IDs may I fix?
+A finding from only one model is kept. In our [acceptance run](evals/history.md), each of the two real bugs was found by just one model. The cost is a longer list: large changes can produce 15 to 25 findings, so start with the proven and high ones.
 
-To approve just that finding, send this message.
+To approve a fix, name it:
 
 ```text
-Fix F1 only. Repeat the test and have the same reviewers check the change again.
+Fix F1 only, then review it again with the same models.
 ```
 
-You can also stop after the report. If a check needs a live service, unsupported runtime or unavailable sandbox, the review stays **Incomplete** and explains what’s missing. Never send credentials or production data.
+## How your code is protected
 
-[Verification rules](skills/convergence-review/verification.md) · [Reviewer instructions](skills/convergence-review/reviewers.md)
+- Reviewers get a copy without git history. Files such as `.env`, private keys and anything that looks like a credential are removed first. This catches common patterns, not every possible secret.
+- Before each review, the plugin checks with dummy files that GPT, Grok and Gemini can't read outside the copy or change it. If that check fails, that model doesn't run. Claude runs in Claude Code's restricted mode with file reading and search only.
+- Tests run on macOS in a separate copy with no network and no access to your home folder. On other systems, findings stay "likely".
+- Copies stay in `~/.cache/convergence-review` until you ask for them to be deleted.
+
+A clean result means these models found nothing in the code they saw. It doesn't mean the change is safe.
+
+[Skill instructions](skills/convergence-review/SKILL.md) · [How findings are proven](skills/convergence-review/proof.md) · Run the tests with `python3 tests/test_review.py`
 
 ## License
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="732" viewBox="0 0 1440 732" font-family="Helvetica Neue, Arial, sans-serif" fill="#20201f" text-anchor="middle">
   <title>How a review works</title>
-  <desc>Claude, GPT and Grok each review the same change independently. Another reviewer challenges each claim. An isolated test checks it. You decide which proven issues to fix. Missing evidence makes the review incomplete.</desc>
+  <desc>Claude, GPT and Grok each review the same change independently. Other models check each finding. A test settles it where possible, and reviews repeat until nothing new turns up. Findings are reported as proven, likely or dismissed, and you decide what to fix.</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" viewBox="0 0 8 8"><path d="M0 0L8 4 0 8Z" fill="#918f86"/></marker>
   </defs>
@@ -35,12 +35,12 @@
   </g>
   <g font-size="28" font-weight="bold">
     <text x="271" y="253">Claude</text><text x="720" y="253">GPT</text><text x="1169" y="253">Grok</text>
-    <text x="720" y="429">Another reviewer challenges each claim</text>
-    <text x="271" y="612">Disproved</text><text x="720" y="612">Confirmed</text><text x="1169" y="612">Blocked</text>
+    <text x="720" y="429">Other models check each finding</text>
+    <text x="271" y="612">Dismissed</text><text x="720" y="612">Proven</text><text x="1169" y="612">Likely</text>
   </g>
   <g font-size="23" fill="#4a4945">
     <text x="271" y="285">Independent review</text><text x="720" y="285">Independent review</text><text x="1169" y="285">Independent review</text>
-    <text x="720" y="467">An isolated test compares expected and actual results</text>
-    <text x="271" y="648">Leave it out of the report</text><text x="720" y="648">You decide what to fix</text><text x="1169" y="648">Show what’s missing</text>
+    <text x="720" y="467">A test settles it where possible. Repeat until nothing new.</text>
+    <text x="271" y="648">Shown with the reason</text><text x="720" y="648">You decide what to fix</text><text x="1169" y="648">Not proven, still shown</text>
   </g>
 </svg>
